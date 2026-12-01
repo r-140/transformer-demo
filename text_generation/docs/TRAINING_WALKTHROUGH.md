@@ -24,7 +24,7 @@ probability of the observed ones, not a unique universally correct story.
 The entire story belongs to exactly one of train, validation, test. Exact duplicate
 documents cannot cross splits. Vocabulary is constructed from train only.
 Each Unicode character, including a space or punctuation mark, receives an ID.
-The actual mapping is in `data/demo/vocabulary.json`; IDs are arbitrary labels,
+The actual mapping is in `../data/demo/vocabulary.json`; IDs are arbitrary labels,
 not character magnitudes or semantic coordinates. UNK is ID 0.
 
 The present story has 348 characters. With context 64 it has 284 valid
@@ -156,7 +156,7 @@ characters is not itself evidence of an error. There is no EOS boundary model ye
 
 ## 8. Re-run and compare
 
-Keep `data/demo` and old runs. Extract the updated source over `text_generation`;
+Keep `../data/demo` and old runs. Extract the updated source over `text_generation`;
 the archive contains no datasets or run directories, so it does not replace them.
 Use fresh run directories:
 

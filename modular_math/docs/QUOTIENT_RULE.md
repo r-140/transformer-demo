@@ -95,3 +95,20 @@ They demonstrate reuse and traceability, not learned rule selection or universal
 symbolic calculus. Return to the text-generation track next unless choosing a
 separate rule-selector learning experiment explicitly. A character-level corpus
 and next-token generation will reuse the core Transformer training concepts.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Split numerator and denominator"]
+    S1 --> S2["2. Predict both derivatives"]
+    S2 --> S3["3. Assemble numerator and denominator"]
+    S3 --> S4["4. Retain domain"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Split numerator and denominator | Extract u and v. | [`../run_quotient.py`](../run_quotient.py) |
+| 2. Predict both derivatives | Predict u′ and v′ by running the polynomial pipeline. | [`../polynomials.py`](../polynomials.py), [`../pipeline.py`](../pipeline.py) |
+| 3. Assemble numerator and denominator | Build u′v−uv′ over original v squared in Python. | [`../run_quotient.py`](../run_quotient.py) |
+| 4. Retain domain | Retain the original condition that v is nonzero. | [`../run_quotient.py`](../run_quotient.py) |

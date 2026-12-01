@@ -123,3 +123,20 @@ architecture claims require more than one run. Fixed-size transpose also admits
 an exact linear permutation baseline. See ../MATRIX_MULTIPLICATION_REFRESHER.md
 for larger hand-calculation examples and ../JACOBIAN_EXERCISE_PLAN.md for a later
 coordinate-transformation extension; neither requires enlarging neural training now.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Prepare examples"]
+    S1 --> S2["2. Encode tensors"]
+    S2 --> S3["3. Learn task outputs"]
+    S3 --> S4["4. Inspect predictions"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Prepare examples | Generate operands and reference outputs. | [`prepare_data.py`](prepare_data.py) |
+| 2. Encode tensors | Prepare model inputs and supervised targets. | [`data.py`](data.py) |
+| 3. Learn task outputs | Predict elementwise sums. | [`model.py`](model.py), [`train.py`](train.py) |
+| 4. Inspect predictions | Inspect decoded predictions and compare with references. | [`inspect_model.py`](inspect_model.py) |

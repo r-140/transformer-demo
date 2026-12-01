@@ -100,7 +100,7 @@ corpus; it does not establish Polish language understanding or originality.
 
 ## Edit your own examples
 
-Add or change `ANSWERS`, `OPENINGS`, or `GIFTS` in `prepare_polish_corpus.py`, then
+Add or change `ANSWERS`, `OPENINGS`, or `GIFTS` in `../prepare_polish_corpus.py`, then
 create a new corpus path, dataset directory and run. Keep the format `Żona: ...`
 newline `Mąż: ...`, with blank lines between complete documents. One ordinary
 space is not the same character as a newline. Preserve Polish diacritics. More

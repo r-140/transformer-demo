@@ -103,3 +103,22 @@ Five standard-library tests passed: exact routing and branch sums, constants and
 negative/zero factors, retaining an intentionally wrong prediction, invalid
 outputs and rejected syntax. They use stub predictors; neural checkpoint quality
 must be measured in your PyTorch environment. No live neural result is claimed.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Split into u and v"] --> L["2. Predict u′"]
+    S1 --> R["2. Predict v′"]
+    L --> P["3. Multiply u′ by original v"]
+    R --> Q["3. Multiply original u by v′"]
+    P --> S4["4. Add and collect terms"]
+    Q --> S4
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Split u and v | Retain the two original factors. | [`../run_product.py`](../run_product.py) |
+| 2. Predict u′ and v′ | Differentiate each factor using the reusable polynomial pipeline. | [`../polynomials.py`](../polynomials.py), [`../pipeline.py`](../pipeline.py) |
+| 3. Build two products | Multiply predicted u′ by original v and original u by predicted v′. | [`../run_product.py`](../run_product.py) |
+| 4. Add the products | Collect the sum in Python. | [`../run_product.py`](../run_product.py) |

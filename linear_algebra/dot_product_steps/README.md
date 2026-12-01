@@ -123,3 +123,20 @@ No architecture can guarantee that the emitted scratchpad reflects every hidden
 operation. This experiment supervises observable computations and measures their
 consistency. It does not prove general algorithmic multiplication or extrapolation
 to unseen lengths.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Prepare examples"]
+    S1 --> S2["2. Encode tensors"]
+    S2 --> S3["3. Learn task outputs"]
+    S3 --> S4["4. Inspect predictions"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Prepare examples | Generate operands and reference outputs. | [`prepare_data.py`](prepare_data.py) |
+| 2. Encode tensors | Prepare model inputs and supervised targets. | [`data.py`](data.py) |
+| 3. Learn task outputs | Predict intermediate products and their sum. | [`model.py`](model.py), [`train.py`](train.py) |
+| 4. Inspect predictions | Inspect decoded predictions and compare with references. | [`inspect_model.py`](inspect_model.py) |

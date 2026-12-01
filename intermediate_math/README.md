@@ -216,3 +216,20 @@ PyTorch tests are included for gradient routing, future-answer non-leakage,
 a combined optimizer update and checkpoint reload. They are SKIPPED in the
 delivery environment because PyTorch is unavailable; full training/inference
 was not run here. Run the tests in the project's existing .venv before training.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Encode expression"]
+    S1 --> S2["2. Predict auxiliary fields"]
+    S2 --> S3["3. Pass continuous states"]
+    S3 --> S4["4. Train final output"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Encode expression | Embed tokens and run the first blocks. | [`model.py`](model.py) |
+| 2. Predict auxiliary fields | Read auxiliary predictions from intermediate states. | [`model.py`](model.py) |
+| 3. Pass continuous states | Later blocks receive the continuous residual stream. | [`model.py`](model.py), [`blocks.py`](blocks.py) |
+| 4. Train final output | Optimize the final loss and the configured auxiliary objective. | [`train.py`](train.py) |

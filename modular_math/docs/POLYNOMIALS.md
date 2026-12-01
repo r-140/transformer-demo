@@ -1,6 +1,6 @@
 # Stage 1: simple polynomials through shared monomial modules
 
-Copy this update's files into the existing `modular_math/` directory. Existing
+Copy this update's files into the existing `..` directory. Existing
 models and scripts are not replaced. Use your trained `runs/structure` and
 `runs/arithmetic-depth8` checkpoints. No retraining is required.
 
@@ -122,3 +122,18 @@ flow without reference repair, invalid-term handling, compensating errors,
 reproducible generator membership/uniqueness and input validation. These tests use
 stubs and do not measure neural accuracy. PyTorch is unavailable in the delivery
 environment; live checkpoint evaluation must run in your existing venv.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Read term pairs"]
+    S1 --> S2["2. Reuse both models per term"]
+    S2 --> S3["3. Collect equal powers"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Read term pairs | Accept explicit coefficient and degree pairs. | [`../run_polynomial.py`](../run_polynomial.py) |
+| 2. Reuse both models per term | Run the monomial pipeline independently for each term using shared checkpoints. | [`../polynomials.py`](../polynomials.py), [`../pipeline.py`](../pipeline.py) |
+| 3. Collect equal powers | Sum predicted coefficients at equal predicted powers and format the result. | [`../polynomials.py`](../polynomials.py) |

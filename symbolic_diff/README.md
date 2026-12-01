@@ -52,15 +52,32 @@ not a replacement for a production computer algebra system.
 
 ## Simpler starting point: monomials
 
-See [MONOMIALS.md](MONOMIALS.md) for the finite monomial generator,
+See [MONOMIALS.md](docs/MONOMIALS.md) for the finite monomial generator,
 a two-versus-four-layer comparison and the corrected polynomial equivalence check.
 
 
 ## Coefficient arithmetic curriculum
 
-See [COEFFICIENT_CURRICULUM.md](COEFFICIENT_CURRICULUM.md) for auxiliary
+See [COEFFICIENT_CURRICULUM.md](docs/COEFFICIENT_CURRICULUM.md) for auxiliary
 multiplication, held-out pair exclusions and checkpoint fine-tuning.
 
 
-See [FACTORED_TARGETS.md](FACTORED_TARGETS.md) for unevaluated products, structural
+See [FACTORED_TARGETS.md](docs/FACTORED_TARGETS.md) for unevaluated products, structural
 versus mathematical checking, and numeric coefficient diagnostics.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Build derivative examples"]
+    S1 --> S2["2. Train token model"]
+    S2 --> S3["3. Generate derivative"]
+    S3 --> S4["4. Evaluate"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Build derivative examples | Construct symbolic expressions and targets. | [`generate.py`](generate.py), [`expressions.py`](expressions.py) |
+| 2. Train token model | Train the model to predict answer tokens. | [`train.py`](train.py), [`model.py`](model.py) |
+| 3. Generate derivative | Generate the derivative from an expression prompt. | [`inspect_diff.py`](inspect_diff.py) |
+| 4. Evaluate | Compare decoded predictions with references. | [`evaluate_diff.py`](evaluate_diff.py) |

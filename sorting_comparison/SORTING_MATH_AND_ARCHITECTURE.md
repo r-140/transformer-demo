@@ -169,3 +169,20 @@ same-token-interface experiments can be added later if this comparison is useful
 A practical known sorting task should use a deterministic sorting algorithm;
 this experiment examines neural representation and learning, not a proposed
 replacement for Python sorted or an optimized sorting implementation.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Prepare matrix examples"]
+    S1 --> S2["2. Encode inputs"]
+    S2 --> S3["3. Predict sorted values"]
+    S3 --> S4["4. Evaluate"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Prepare matrix examples | Generate the source matrices and targets. | [`prepare_data.py`](prepare_data.py) |
+| 2. Encode inputs | Build inputs and labels for the chosen model. | [`data.py`](data.py) |
+| 3. Predict sorted values | The models must learn value-dependent routing after transpose. | [`networks.py`](networks.py), [`model.py`](model.py) |
+| 4. Evaluate | Compare the reconstructed result with the target. | [`evaluate.py`](evaluate.py) |

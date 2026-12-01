@@ -214,5 +214,5 @@ outside it need independent checks. Training arithmetic on the held-out pairs
 would invalidate the pipeline's held-out estimate. New data must respect the
 shared cross-module split policy.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for tensor sizes and message encoding,
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for tensor sizes and message encoding,
 and [VERIFICATION.md](VERIFICATION.md) for tests and execution limitations.

@@ -487,3 +487,20 @@ with new learned parameters, then classify the next token.
 
 Further reading: [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
 For dataset alignment and loss details, see DATASET_GUIDE.md and TRAINING_METRICS.md.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Tokenize instruction"]
+    S1 --> S2["2. Embed and mix positions"]
+    S2 --> S3["3. Predict next token"]
+    S3 --> S4["4. Decode the answer"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Tokenize instruction | Instruction records encode operands and separate the answer. | [`data.py`](../arithmetic/data.py) |
+| 2. Embed and mix positions | The Transformer embeds positions, runs masked attention and applies the FFN in each block. | [`model.py`](../arithmetic/model.py) |
+| 3. Predict next token | The output head scores the vocabulary at each position. | [`model.py`](../arithmetic/model.py) |
+| 4. Decode the answer | Inspection appends each selected token and decodes the resulting answer. | [`inspect_model.py`](../arithmetic/inspect_model.py) |

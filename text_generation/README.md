@@ -96,12 +96,12 @@ For a controlled study repeat several seeds, keep context/data fixed and record
 parameters, optimization steps and wall time. This first experiment compares
 working systems, not a proof that one architecture is inherently superior.
 
-See [DATA_AND_METRICS.md](DATA_AND_METRICS.md),
-[ARCHITECTURE.md](ARCHITECTURE.md), and [EXPERIMENTS.md](EXPERIMENTS.md).
+See [DATA_AND_METRICS.md](docs/DATA_AND_METRICS.md),
+[ARCHITECTURE.md](docs/ARCHITECTURE.md), and [EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
 ## Random-start update
 
 Default training now samples every valid full-window start, not only aligned
 blocks. Validation/test remain fixed for comparison. Use fresh runs as shown in
-[TRAINING_WALKTHROUGH.md](TRAINING_WALKTHROUGH.md), which explains Ada’s story
+[TRAINING_WALKTHROUGH.md](docs/TRAINING_WALKTHROUGH.md), which explains Ada’s story
 character by character. Existing datasets and checkpoints remain usable.

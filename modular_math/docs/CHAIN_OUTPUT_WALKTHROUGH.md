@@ -55,7 +55,7 @@ existing neural capabilities using an explicit mathematical rule.
 | `outer_degree` | Exponent of u: f(u)=u**2 |
 
 The outer square has NOT been expanded into 9*x**2+6*x+1 before inference. That
-was the earlier `run_ast.py` strategy. Here the outer/inner boundary is retained.
+was the earlier `../run_ast.py` strategy. Here the outer/inner boundary is retained.
 The inner expression itself is still normalized as a polynomial.
 
 ## 3. Token IDs: the key to every model trace
@@ -259,7 +259,7 @@ The wrong coefficient is not repaired; it is irrelevant on this executed branch.
 If zero had been wrongly predicted for a nonconstant, the same branch could cause
 an incorrect derivative. It is a learned decision, not a guarantee.
 
-This `run_chain.py` output contains aggregate inner diagnostics, but does NOT
+This `../run_chain.py` output contains aggregate inner diagnostics, but does NOT
 attach a separate `diagnostics` object inside each inner term trace. The earlier
 `run_ast.py` output did attach those term-level diagnostics. Do not look for a
 field that this particular command does not emit.

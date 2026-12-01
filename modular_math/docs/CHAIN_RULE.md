@@ -1,6 +1,6 @@
 # Explicit chain-rule orchestration
 
-Copy this update into existing `modular_math/`. Supporting `polynomials.py` and
+Copy this update into existing `..`. Supporting `polynomials.py` and
 `polynomial_ast.py` are unchanged from the previous stage. No retraining required.
 
 ## What is learned and what is code
@@ -21,7 +21,7 @@ For `(3*x+1)**2`, retain outer `u**2` and inner `u=3*x+1`:
    then multiply by the PREDICTED inner derivative using exact Python arithmetic.
    The factored trace should represent `(2*(3*x+1)**1)*(3)`; normalized result 18*x+6.
 
-Unlike `run_ast.py`, this path does not expand the outer power BEFORE neural
+Unlike `../run_ast.py`, this path does not expand the outer power BEFORE neural
 inference. The inner expression is normalized by the previous polynomial parser.
 A nested inner power may therefore be expanded rather than recursively applying
 chain rules. This is one explicit composition boundary, not a general rule engine.
@@ -65,3 +65,20 @@ execution requires PyTorch and your existing checkpoints.
 Next possible learning task: train a rule-selector or expression-tree transformer
 on explicit rule/operand labels. This stage is a transparent hybrid baseline for
 that future experiment, not evidence the current network learned the chain rule.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Split outer and inner"]
+    S1 --> S2["2. Predict both derivatives"]
+    S2 --> S3["3. Substitute and multiply"]
+    S3 --> S4["4. Format result"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Split outer and inner | Retain the outer power and the inner polynomial. | [`../run_chain.py`](../run_chain.py) |
+| 2. Predict both derivatives | Differentiate the outer monomial and the inner polynomial through neural calls. | [`../run_chain.py`](../run_chain.py), [`../pipeline.py`](../pipeline.py) |
+| 3. Substitute and multiply | Substitute the original inner polynomial and multiply by the predicted inner derivative in Python. | [`../run_chain.py`](../run_chain.py) |
+| 4. Format result | Expose the factored and collected results. | [`../run_chain.py`](../run_chain.py) |

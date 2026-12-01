@@ -299,3 +299,20 @@ The immediate comparison is an end-to-end experiment on identical matrices,
 not an isolated ablation of attention. A closer architectural ablation would
 keep tokenization and output targets fixed and change the token-mixing mechanism;
 that further experiment is not implemented here.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Prepare transpose examples"]
+    S1 --> S2["2. Encode branch inputs"]
+    S2 --> S3["3. Run FFN or Transformer"]
+    S3 --> S4["4. Compare outputs"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Prepare transpose examples | Create shared matrix examples and expected transposes. | [`prepare_data.py`](prepare_data.py) |
+| 2. Encode branch inputs | Represent the matrix for each architecture. | [`representation.py`](representation.py) |
+| 3. Run FFN or Transformer | Apply the dense model or the token Transformer. | [`networks.py`](networks.py), [`model.py`](model.py) |
+| 4. Compare outputs | Compare predictions with the expected transpose. | [`compare.py`](compare.py) |

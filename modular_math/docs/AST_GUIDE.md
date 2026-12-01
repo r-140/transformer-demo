@@ -1,6 +1,6 @@
 # AST preprocessing for polynomial differentiation
 
-Copy these files into your existing `modular_math/` folder. `polynomials.py` is
+Copy these files into your existing `..` folder. `polynomials.py` is
 included unchanged from the explicit-list stage. Existing models are reused;
 there is no new training and no change to their vocabulary or architecture.
 
@@ -266,11 +266,11 @@ Expected complete preprocessing output:
 }
 ```
 
-This AST has Pow at the root. Its base contains Add and Mult. `run_ast.py`
+This AST has Pow at the root. Its base contains Add and Mult. `../run_ast.py`
 expands the ORIGINAL expression to 9*x**2+6*x+1, producing `[9,2]`, `[6,1]`,
 `[1,0]`. It does not interpret `[9,2]` as an intermediate chain-rule derivative.
 
-For explicit chain-rule orchestration use `run_chain.py` from the separate update:
+For explicit chain-rule orchestration use `../run_chain.py` from the separate update:
 it retains u=3*x+1 and outer u**2, obtains their derivatives via the models,
 then code assembles outer_derivative(u(x))*inner_derivative(x). Both paths have
 reference result `18*x+6`, but their neural calls and intermediate values differ.
@@ -325,3 +325,20 @@ The delivery environment has no PyTorch; run checkpoint examples in your venv.
 Next: create a text-expression benchmark with known canonical term lists, checking
 parser correctness separately from neural derivative quality. Then decide whether
 product and chain rules should be learned or handled by deterministic traversal.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Parse expression"]
+    S1 --> S2["2. Expand to term pairs"]
+    S2 --> S3["3. Differentiate terms"]
+    S3 --> S4["4. Assemble derivative"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Parse expression | Read the user expression. | [`../run_ast.py`](../run_ast.py) |
+| 2. Expand to term pairs | Convert supported AST nodes to an expanded polynomial using exact arithmetic. | [`../polynomial_ast.py`](../polynomial_ast.py) |
+| 3. Differentiate terms | Use the neural monomial pipeline for each term. | [`../polynomials.py`](../polynomials.py), [`../pipeline.py`](../pipeline.py) |
+| 4. Assemble derivative | Group predicted derivatives by power and format. | [`../polynomials.py`](../polynomials.py) |

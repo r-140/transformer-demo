@@ -78,3 +78,20 @@ For a fair bounded-context baseline generation recomputes only the last 64 IDs
 for both models and resets the LSTM state. A production LSTM can carry state and
 a Transformer can use a KV cache, but their efficient implementations are a
 separate experiment. Current speed is not an architectural lower bound.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Prepare corpus"]
+    S1 --> S2["2. Build token windows"]
+    S2 --> S3["3. Train and validate"]
+    S3 --> S4["4. Generate continuation"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Prepare corpus | Prepare the text splits. | [`../prepare_data.py`](../prepare_data.py) |
+| 2. Build token windows | Convert text to IDs and build shifted next-token targets. | [`../data.py`](../data.py) |
+| 3. Train and validate | Train the selected recurrent or Transformer model on next-token loss. | [`../train.py`](../train.py) |
+| 4. Generate continuation | Load the checkpoint and extend a prompt one token at a time. | [`../generate.py`](../generate.py) |

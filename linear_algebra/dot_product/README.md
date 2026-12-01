@@ -161,3 +161,20 @@ lacks PyTorch; run it in your venv. Live checkpoint quality is not claimed here.
 Next: matrix-vector products, then a bounded matrix-product experiment plus the
 larger rectangular worked examples for mathematical revision. Optional Jacobian
 exercise and FFN controls follow; keep task definitions/splits stable for controls.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Prepare examples"]
+    S1 --> S2["2. Encode tensors"]
+    S2 --> S3["3. Learn task outputs"]
+    S3 --> S4["4. Inspect predictions"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Prepare examples | Generate operands and reference outputs. | [`prepare_data.py`](prepare_data.py) |
+| 2. Encode tensors | Prepare model inputs and supervised targets. | [`data.py`](data.py) |
+| 3. Learn task outputs | Predict the dot product. | [`model.py`](model.py), [`train.py`](train.py) |
+| 4. Inspect predictions | Inspect decoded predictions and compare with references. | [`inspect_model.py`](inspect_model.py) |

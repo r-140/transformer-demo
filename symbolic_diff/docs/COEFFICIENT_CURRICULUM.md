@@ -1,6 +1,6 @@
 # Coefficient arithmetic before changing derivative representation
 
-Copy updated `train.py` and new `coefficient_data.py`, `evaluate_coefficients.py`
+Copy updated `../train.py` and new `coefficient_data.py`, `evaluate_coefficients.py`
 into `symbolic_diff/`. Keep existing helpers, weights and data. All commands below
 run from `symbolic_diff/` in the project environment.
 

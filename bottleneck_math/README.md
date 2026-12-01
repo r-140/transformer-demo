@@ -111,3 +111,20 @@ message (including different source lengths), no answer leakage into the message
 gradient stopping versus surrogate flow, hard forward consistency, and checkpoint
 roundtrip. The delivery environment compiled all files but has no PyTorch; these
 runtime tests must be run in your project venv. A skip is not a passed runtime test.
+
+## Execution walkthrough
+
+```mermaid
+flowchart TD
+    S1["1. Encode prompt"]
+    S1 --> S2["2. Predict seven fields"]
+    S2 --> S3["3. Embed selected fields"]
+    S3 --> S4["4. Decode derivative"]
+```
+
+| Step | What happens | Implementation |
+|---|---|---|
+| 1. Encode prompt | Read the expression with the encoder blocks. | [`model.py`](model.py) |
+| 2. Predict seven fields | Predict the categorical interface fields. | [`model.py`](model.py) |
+| 3. Embed selected fields | Construct the decoder prefix from field embeddings. | [`model.py`](model.py) |
+| 4. Decode derivative | Generate the answer conditioned on this prefix and preceding answer tokens. | [`model.py`](model.py), [`engine.py`](engine.py) |
