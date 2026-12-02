@@ -12,25 +12,13 @@ require perfect accuracy. Checkboxes below describe completion criteria.
 
 ## Current focus and next actions
 
-1. Record the completed bounded B1 comparison and proceed to character-level text
-   generation (L1). Sorting test on598 sequences from300 held-out multisets:
-   linear7/598, compact FFN142/598, matched FFN306/598, Transformer598/598.
-   These compare numerical MSE/rounding with token CE/autoregressive generation,
-   not an isolated attention ablation. Single model seed42; no universal claim.
-2. Preserve the completed bounded linear-algebra experiments and their failures on
-   unseen shapes. Fixed3x3 transpose: all four models scored300/300 on test.
-   Mixed familiar shapes: both FFNs and Transformer scored1200/1200; linear9/1200.
-   All four scored0/600 on the new2x4/4x2 shapes, with output-shape failure confounded
-   by untrained dimension4 features/tokens.
-3. Optionally finish the fixed-reversal control; do not prolong redundant controls
-   at the expense of the next learning stage.
-4. Begin character-level text generation with a controlled LSTM-versus-Transformer
-   comparison after the current B1 scope is recorded.
-5. Add image recognition comparisons: CNN versus Transformer-based models.
-6. Keep advanced branches separate: algorithm selection/execution and search (A7),
-   multiple-solution tasks (A5), verified integration (A2), then integration-method
-   recommendations after both A2 and text generation (A6).
-7. Integrate a modular formula-image assistant and deploy it on GCP with Terraform.
+1. Use the completed L2 tokenizer baseline to start L3 short-text intent
+   classification. The L2 English chapter and English/Polish dialogue results
+   are recorded in the subword experiment.
+2. Keep the bounded B1 sorting and M4 linear-algebra results as reference
+   experiments. Further controls are optional.
+3. Continue to short-text classification, then image and symbol recognition and
+   the formula-image capstone. Keep the advanced branches separate.
 
 A7 is an advanced follow-up, not a requirement to finish before text generation.
 Current comparison code predicts sorted results; it does not explicitly choose
@@ -64,10 +52,10 @@ not fresh final holdouts.
 | M4 | Vector and matrix operations | Done for bounded educational scope | Preserve traces and unseen-shape limitations |
 | M5 | Mathematics inside the network | Planned, parallel track | Work through a tiny attention calculation and gradients |
 | B1 | FFN mathematical controls | Done for bounded transpose/sorting scope | Preserve results; further controls optional, then L1 |
-| L1 | Character-level text generation | Planned — after B1 | Compare LSTM and Transformer on the same corpus |
+| L1 | Character-level text generation | Done for the initial CPU baseline | Use the same English split for L2 |
 | V1 | Image/symbol recognition | Planned — later | Compare CNN and Transformer-based recognition |
 | P1 | Modular formula-image assistant | Planned capstone | Combine specialized models through explicit contracts |
-| L2 | Subword tokenization and language comparison | Planned | Compare with L1, then English versus Polish |
+| L2 | Subword tokenization and language comparison | Done for the bounded tokenizer baseline | Proceed to L3 |
 | L3 | Short-text intent classification | Planned | Build an encoder classifier on a bounded task |
 | L4 | Fine-tuning a pretrained model | Planned | Compare with the from-scratch classifier |
 | A1 | Mathematical assistant using tools | Optional, later | Bounded symbolic/numerical tool calls with verification |
@@ -209,30 +197,26 @@ matrices is distinct from understanding the matrices inside that model.
 
 ## L1. Character-level natural-language generation
 
-Status: **Planned**.
+Status: **Initial baseline complete**. See the [experiment log](../text_generation/docs/EXPERIMENTS.md).
 
-Begin after M4 and B1. Start with ONE language and a small corpus with clear usage rights.
-Compare LSTM and Transformer with identical documents, tokenizer and splits.
-Measure held-out loss, repetition/memorization, sample quality and resource cost;
-fix sampling settings when comparing generated examples.
+- [x] Prepare document splits and train both models on shared data.
+- [x] Compare greedy, temperature-only and top-k decoding at context 64.
+- [x] Measure test loss, character accuracy, repetition and exact training overlap.
+- [ ] Optional follow-up: match parameter counts, vary context and repeat seeds.
 
-- [ ] Create corpus preparation and held-out document splitting.
-- [ ] Train next-character generation and inspect memorization.
-- [ ] Compare greedy decoding, temperature and top-k sampling.
-- [ ] Evaluate context length, readability and repeated/copied fragments.
-- [ ] Document limitations: plausible spelling is not reliable reasoning or factuality.
-
-Exit criterion: a reproducible generation experiment and a clear explanation of
-sampling and generalization. This is a change of data/task, not the first time we
-have generated token sequences: mathematical formulas already use generation.
+On the synthetic fixture both models reached about 96% test character accuracy;
+some 200-character continuations matched a training substring in full. On held-out
+chapters of Emma, test perplexity was 7.33 for LSTM and 9.41 for Transformer.
+Both greedy samples were repetitive. These runs used one seed and unequal model
+sizes. CPU timings were concurrent and are not an isolated throughput benchmark.
 
 ## L2. Subword tokenization and languages
 
-Status: **Planned**, after L1.
+Status: **English chapter and paired English/Polish tokenizer baselines measured**. See the [subword experiment](../text_generation/docs/SUBWORD_TOKENIZATION.md).
 
-- [ ] Compare characters with a subword tokenizer on the same language/corpus.
-- [ ] Measure vocabulary coverage, tokens per text and effective context length.
-- [ ] Add English/Polish comparisons with controlled corpus sizes and quality.
+- [x] Compare characters with a subword tokenizer on the same language/corpus.
+- [x] Measure vocabulary coverage, tokens per text and effective context length.
+- [x] Add English/Polish comparisons with controlled corpus sizes and quality.
 - [ ] Avoid directly comparing token perplexities across different tokenizers.
 
 Exit criterion: explain the trade-off between vocabulary size and sequence length.
