@@ -1,0 +1,55 @@
+split	label	group	text
+train	login	password	I forgot my password and cannot sign in
+train	login	password	Help me reset the password for my account
+train	login	password	My password reset link no longer works
+train	login	otp	The login code never came to my phone
+train	login	otp	I cannot sign in because my verification code expired
+train	login	otp	Please send another code so I can access my account
+train	login	locked	My account is locked after too many sign-in attempts
+train	login	locked	Please unlock my account so I can log in
+train	login	locked	I am locked out of the account
+train	payment	decline	My card was declined when I tried to pay
+train	payment	decline	The payment failed but my card works elsewhere
+train	payment	decline	I cannot complete the payment with my card
+train	payment	duplicate	I was charged twice for one invoice
+train	payment	duplicate	There are two charges for the same payment
+train	payment	duplicate	Please remove the duplicate charge on my card
+train	payment	invoice	The amount on my invoice is wrong
+train	payment	invoice	Please explain this charge on my bill
+train	payment	invoice	My bill includes an extra payment I do not recognize
+train	cancellation	renewal	Please stop my subscription from renewing next month
+train	cancellation	renewal	I want to turn off automatic renewal
+train	cancellation	renewal	Do not renew my plan at the end of the month
+train	cancellation	close	Please close my subscription
+train	cancellation	close	I want to cancel my plan today
+train	cancellation	close	End my membership at once
+train	cancellation	period	Cancel my plan after the current billing period
+train	cancellation	period	Keep my subscription active through June and then end it
+train	cancellation	period	I want my membership to end on the final day of this month
+validation	login	email	I changed my email and cannot sign in
+validation	login	email	The login form rejects my new email address
+validation	login	email	I need to log in with the email linked to my account
+validation	payment	expired	How can I pay with a new card after the old one expired
+validation	payment	expired	My payment failed because my card expired
+validation	payment	expired	Please update the card used to pay my invoice
+validation	cancellation	trial	Cancel my trial before it becomes a paid plan
+validation	cancellation	trial	I want to end the trial now
+validation	cancellation	trial	Please stop the trial subscription before it renews
+test	login	loop	Every time I log in the site sends me back to the sign-in page
+test	login	loop	The sign-in page keeps reloading instead of opening my account
+test	login	loop	I enter my details but cannot get past the login screen
+test	login	new_phone	I lost my phone and cannot verify my login
+test	login	new_phone	How can I sign in without my old phone
+test	login	new_phone	My new phone cannot receive the code for my account
+test	payment	refund	Please refund the charge on my card
+test	payment	refund	Can you return the payment to my card
+test	payment	refund	I need my money back for the wrong charge
+test	payment	pending	My payment is still pending although I tried to pay yesterday
+test	payment	pending	The card charge is pending and my invoice is unpaid
+test	payment	pending	Why has the payment not cleared on my bill
+test	cancellation	switch	I moved to another service and want to cancel my plan
+test	cancellation	switch	Please end my subscription now that I switched providers
+test	cancellation	switch	Cancel my membership because I use a different service now
+test	cancellation	unused	I no longer use this and want to end my membership
+test	cancellation	unused	Please cancel my unused subscription
+test	cancellation	unused	I am not using the plan anymore so stop the renewal

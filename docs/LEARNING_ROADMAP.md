@@ -12,9 +12,8 @@ require perfect accuracy. Checkboxes below describe completion criteria.
 
 ## Current focus and next actions
 
-1. Use the completed L2 tokenizer baseline to start L3 short-text intent
-   classification. The L2 English chapter and English/Polish dialogue results
-   are recorded in the subword experiment.
+1. Use the completed L3 intent classification baseline to start L4 fine-tuning.
+   Keep the same scenario split for comparison.
 2. Keep the bounded B1 sorting and M4 linear-algebra results as reference
    experiments. Further controls are optional.
 3. Continue to short-text classification, then image and symbol recognition and
@@ -56,7 +55,7 @@ not fresh final holdouts.
 | V1 | Image/symbol recognition | Planned — later | Compare CNN and Transformer-based recognition |
 | P1 | Modular formula-image assistant | Planned capstone | Combine specialized models through explicit contracts |
 | L2 | Subword tokenization and language comparison | Done for the bounded tokenizer baseline | Proceed to L3 |
-| L3 | Short-text intent classification | Planned | Build an encoder classifier on a bounded task |
+| L3 | Short-text intent classification | Bounded baseline complete | Compare with a pretrained model in L4 |
 | L4 | Fine-tuning a pretrained model | Planned | Compare with the from-scratch classifier |
 | A1 | Mathematical assistant using tools | Optional, later | Bounded symbolic/numerical tool calls with verification |
 | A2 | Integration with verified solution steps | Planned, later extension | Preprocessing and bounded method search before numerical fallbacks |
@@ -223,15 +222,15 @@ Exit criterion: explain the trade-off between vocabulary size and sequence lengt
 
 ## L3. Analyze short text
 
-Status: **Planned**.
+Status: **Bounded baseline complete**. See the [experiment](../intent_classification/README.md).
 
 Here “text recognition” means analyzing already supplied text, NOT OCR.
 A bounded example is intent classification: login issue, payment issue, cancellation.
 
-- [ ] Define labels and annotate short examples, including ambiguous cases.
-- [ ] Split by source/paraphrase groups to reduce near-duplicate leakage.
-- [ ] Build an encoder with bidirectional attention, pooling and classification head.
-- [ ] Report per-class precision/recall, confusion matrix and representative errors.
+- [x] Define labels and annotate short examples, including ambiguous cases.
+- [x] Split by source/paraphrase groups to reduce near-duplicate leakage.
+- [x] Build an encoder with bidirectional attention, pooling and classification head.
+- [x] Report per-class precision/recall, confusion matrix and representative errors.
 
 Exit criterion: understand how an encoder classifier differs from our causal decoder.
 

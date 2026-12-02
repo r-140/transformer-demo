@@ -1,13 +1,18 @@
-# L2: characters versus byte BPE
+# L2: characters versus byte pair encoding (BPE)
 
 This first L2 experiment compares tokenizers on the same English chapter split
 as [L1](EXPERIMENTS.md). It measures representation and context coverage.
 Training a language model on the new tokens is a separate comparison.
+For the algorithm and a worked example, see the [Byte Pair Encoding guide](BYTE_PAIR_ENCODING.md).
 
 | Tokenizer | Vocabulary entries | Test tokens | Test unknowns | Mean characters in the first 64 tokens |
 |---|---:|---:|---:|---:|
 | L1 characters with UNK | 74 | 92,220 | 2 | 64.0 |
 | Byte BPE, 128 merges | 384 | 48,938 | 0 | 123.2 |
+
+On the six held-out chapters of *Emma*, byte BPE with 128 merges reduced the
+token count by 47%. The first 64 BPE tokens covered an average of 123 characters
+per chapter, compared with 64 for character-level tokenization.
 
 The BPE vocabulary starts with all 256 byte values. On training chapters, each
 step merges the most frequent adjacent pair within a pretokenized piece.

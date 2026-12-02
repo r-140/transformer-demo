@@ -1,4 +1,4 @@
-"""Transparent pre-LN decoder Transformer; no nn.Transformer black box."""
+"""Transparent pre-LN Transformer; no nn.Transformer black box."""
 import math
 import torch
 from torch import nn
@@ -12,7 +12,7 @@ class Attention(nn.Module):
         self.qkv = nn.Linear(dim, 3 * dim)
         self.out = nn.Linear(dim, dim)
 
-    def forward(self, x):
+    def forward(self, x, padding_mask=None):
         b, t, d = x.shape
         # [B,T,3D] -> three [B,H,T,D/H] tensors
         q, k, v = self.qkv(x).chunk(3, dim=-1)
@@ -22,22 +22,25 @@ class Attention(nn.Module):
         if self.causal:
             forbidden = torch.ones(t, t, dtype=torch.bool, device=x.device).triu(1)
             scores = scores.masked_fill(forbidden, float('-inf'))
+        if padding_mask is not None:
+            # [B,T] masks key columns for every head and query.
+            scores = scores.masked_fill(padding_mask[:, None, None, :], float("-inf"))
         weights = scores.softmax(dim=-1)
         mixed = (weights @ v).transpose(1, 2).contiguous().reshape(b, t, d)
         return self.out(mixed), weights
 
 
 class Block(nn.Module):
-    def __init__(self, dim, heads, dropout, causal):
+    def __init__(self, dim, heads, dropout, causal, ffn_dim=None):
         super().__init__()
         self.ln1, self.ln2 = nn.LayerNorm(dim), nn.LayerNorm(dim)
         self.attn = Attention(dim, heads, causal)
-        self.ffn = nn.Sequential(nn.Linear(dim, 4 * dim), nn.GELU(),
-                                 nn.Linear(4 * dim, dim))
+        width = 4 * dim if ffn_dim is None else ffn_dim
+        self.ffn = nn.Sequential(nn.Linear(dim, width), nn.GELU(), nn.Linear(width, dim))
         self.drop = nn.Dropout(dropout)
 
-    def forward(self, x):
-        a, weights = self.attn(self.ln1(x))
+    def forward(self, x, padding_mask=None):
+        a, weights = self.attn(self.ln1(x), padding_mask)
         x = x + self.drop(a)
         x = x + self.drop(self.ffn(self.ln2(x)))
         return x, weights

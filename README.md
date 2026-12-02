@@ -54,3 +54,28 @@ not a replacement for a production computer algebra system.
 
 See [MONOMIALS.md](docs/MONOMIALS.md) for the finite monomial generator,
 a two-versus-four-layer comparison and the corrected polynomial equivalence check.
+
+## Troubleshooting
+
+### `train.py: error: --out must be empty`
+
+The L3 training scripts accept a new or empty output directory. This protects
+the checkpoints and metrics from previous runs. This error means that training
+has not started because the chosen directory already contains files.
+
+From the repository root, activate the virtual environment and choose a new
+directory for each run:
+
+```bash
+source .venv/bin/activate
+
+# Project's own Transformer block
+python intent_classification/train.py --out runs/intent-l3-custom-02
+
+# Standard PyTorch encoder
+python intent_classification/train_pytorch.py --out runs/intent-l3-pytorch-02
+```
+
+If either directory already exists and contains files, increment the suffix.
+Keep the earlier directories to compare their `metrics.json` and checkpoints.
+See the [L3 guide](intent_classification/README.md) for both implementations.
