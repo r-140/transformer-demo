@@ -77,9 +77,13 @@ def evaluate(model, rows, vocab):
     with torch.no_grad():
         x, y = batch(rows, vocab)
         predicted = model(x).argmax(-1).tolist()
+    return classification_report(rows, y.tolist(), predicted)
+
+
+def classification_report(rows, expected, predicted):
     confusion = [[0 for _ in LABELS] for _ in LABELS]
     errors = []
-    for row, gold, pred in zip(rows, y.tolist(), predicted):
+    for row, gold, pred in zip(rows, expected, predicted):
         confusion[gold][pred] += 1
         if gold != pred:
             errors.append({"text": row["text"], "expected": LABELS[gold], "predicted": LABELS[pred]})

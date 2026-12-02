@@ -12,14 +12,15 @@ require perfect accuracy. Checkboxes below describe completion criteria.
 
 ## Current focus and next actions
 
-1. Use the completed L3 intent classification baseline to start L4 fine-tuning.
-   Keep the same scenario split for comparison.
-2. Keep the bounded B1 sorting and M4 linear-algebra results as reference
-   experiments. Further controls are optional.
-3. Continue to short-text classification, then image and symbol recognition and
-   the formula-image capstone. Keep the advanced branches separate.
+1. Record the bounded V1 experiment: CNN versus patch Transformer on
+   printed digits with held-out font families. See the [vision comparison](../vision_comparison/README.md).
+2. Finish A7 with one bounded array-search experiment (A7.1) and one
+   sorting-algorithm selector experiment (A7.4). Keep execution in verified code.
+3. Close the current project milestone and move to the separate Fortran
+   field-emission project, starting with the planned metallic emitter model.
 
-A7 is an advanced follow-up, not a requirement to finish before text generation.
+P1, formula and handwriting recognition, learned sorting actions, and cloud
+deployment remain optional follow-ups after this milestone.
 Current comparison code predicts sorted results; it does not explicitly choose
 or execute quicksort, merge sort or another named sorting algorithm.
 
@@ -52,16 +53,16 @@ not fresh final holdouts.
 | M5 | Mathematics inside the network | Planned, parallel track | Work through a tiny attention calculation and gradients |
 | B1 | FFN mathematical controls | Done for bounded transpose/sorting scope | Preserve results; further controls optional, then L1 |
 | L1 | Character-level text generation | Done for the initial CPU baseline | Use the same English split for L2 |
-| V1 | Image/symbol recognition | Planned — later | Compare CNN and Transformer-based recognition |
-| P1 | Modular formula-image assistant | Planned capstone | Combine specialized models through explicit contracts |
+| V1 | Printed-digit comparison | Bounded baseline complete | See CNN versus patch Transformer results |
+| P1 | Modular formula assistant | Deferred | Optional future integration |
 | L2 | Subword tokenization and language comparison | Done for the bounded tokenizer baseline | Proceed to L3 |
 | L3 | Short-text intent classification | Bounded baseline complete | Compare with a pretrained model in L4 |
-| L4 | Fine-tuning a pretrained model | Planned | Compare with the from-scratch classifier |
+| L4 | Fine-tuning a pretrained model | Bounded baseline complete | See the BERT Tiny comparison |
 | A1 | Mathematical assistant using tools | Optional, later | Bounded symbolic/numerical tool calls with verification |
 | A2 | Integration with verified solution steps | Planned, later extension | Preprocessing and bounded method search before numerical fallbacks |
 | A5 | Multiple solutions and equivalent answers | Planned, later educational branch | Polynomial root sets, then bounded ODE families |
 | A6 | Integration-method recommendations | Planned — after L1 and A2 | Rank valid methods and preparatory rewrites with explanations |
-| A7 | Array search, sorting algorithms and learned algorithm control | Planned advanced branch | Revise classical algorithms, then separate result prediction, selection and execution |
+| A7 | Array search and sorting algorithm selection | Planned closing experiment | Complete A7.1 and A7.4 |
 | A3 | OCR and historical texts | Optional, separate branch | Character recognition before word segmentation and dating |
 | A4 | Physical field modeling | Optional, separate architecture | One waveguide/resonator family with classical reference solutions |
 | C1 | GCP deployment with Terraform | Planned, final stage | Package a selected local model, then add reproducible cloud infrastructure |
@@ -236,12 +237,12 @@ Exit criterion: understand how an encoder classifier differs from our causal dec
 
 ## L4. Fine-tune a pretrained model
 
-Status: **Planned**, after a from-scratch baseline in L3.
+Status: **Bounded baseline complete**. See [L4 results](../intent_classification/L4_PRETRAINED.md).
 
-- [ ] Select a small suitable model and verify its license/runtime requirements.
-- [ ] Fine-tune on the same intent-classification task.
-- [ ] Compare quality, data requirements, training cost and errors.
-- [ ] Keep the test set fixed and separate from model selection.
+- [x] Select a small suitable model and verify its license/runtime requirements.
+- [x] Fine-tune on the same intent-classification task.
+- [x] Compare quality, training cost and errors on the same label budget.
+- [x] Keep the test set fixed and separate from model selection.
 
 Exit criterion: demonstrate the difference between learning from scratch and
 adapting pretrained representations.
@@ -308,7 +309,7 @@ benchmarks if they guide future changes; preserve a fresh holdout for new claims
 
 ## V1. Image and symbol recognition comparisons
 
-Status: **Planned, after initial text experiments**.
+Status: **Printed-digit baseline complete**. See the [vision comparison](../vision_comparison/README.md). Formula and handwriting recognition are deferred.
 
 Compare CNN and Transformer-based recognition on identical image datasets/splits.
 Start with printed digits/symbols, then full printed formulas, then handwriting.
@@ -318,7 +319,13 @@ extractor plus Transformer is a separate hybrid configuration; document its cost
 
 ## P1. Capstone: modular formula-image assistant
 
-Status: **Planned; integrate after evaluating individual components**.
+Status: **Deferred**. The saved scope below applies if work resumes.
+
+The first release accepts typed formulas and an explicit operation. It parses
+the expression, invokes the applicable mathematical module, verifies the
+result, and returns a trace. Cover the supported arithmetic and one-variable
+polynomial differentiation cases. Image input, recognition metrics, and
+deployment apply to optional later extensions.
 
 Architectural principle: like `modular_math`, use several specialized models with
 explicit typed/versioned interfaces. Modules may use DIFFERENT network types.

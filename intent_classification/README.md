@@ -63,3 +63,5 @@ for its own architecture.
 
 See [Reading the L3 results](READING_RESULTS.md) for a worked confusion matrix
 and an explanation of the softmax scores on ambiguous tickets.
+
+See [L4: Fine-tuning BERT Tiny](L4_PRETRAINED.md) for the next experiment.
