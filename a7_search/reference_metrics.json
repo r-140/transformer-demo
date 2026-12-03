@@ -1,0 +1,210 @@
+{
+  "seed": 42,
+  "epochs": 25,
+  "linear_oracle": "Exact labels for original unsorted arrays",
+  "binary_check": "Exact first position in separately sorted arrays",
+  "models": {
+    "ffn": {
+      "parameters": 11617,
+      "selected_epoch": 25,
+      "splits": {
+        "validation": {
+          "loss": 5.1446056459099055e-05,
+          "all": {
+            "correct": 1200,
+            "total": 1200
+          },
+          "absent": {
+            "correct": 400,
+            "total": 400
+          },
+          "unique": {
+            "correct": 400,
+            "total": 400
+          },
+          "duplicates": {
+            "correct": 400,
+            "total": 400
+          }
+        },
+        "test": {
+          "loss": 4.8227917868643996e-05,
+          "all": {
+            "correct": 2400,
+            "total": 2400
+          },
+          "absent": {
+            "correct": 800,
+            "total": 800
+          },
+          "unique": {
+            "correct": 800,
+            "total": 800
+          },
+          "duplicates": {
+            "correct": 800,
+            "total": 800
+          }
+        },
+        "longer": {
+          "loss": 0.5163719542821248,
+          "all": {
+            "correct": 2251,
+            "total": 2400
+          },
+          "absent": {
+            "correct": 800,
+            "total": 800
+          },
+          "unique": {
+            "correct": 658,
+            "total": 800
+          },
+          "duplicates": {
+            "correct": 793,
+            "total": 800
+          }
+        },
+        "narrow_domain": {
+          "loss": 6.24843609208862e-05,
+          "all": {
+            "correct": 1200,
+            "total": 1200
+          },
+          "absent": {
+            "correct": 400,
+            "total": 400
+          },
+          "unique": {
+            "correct": 400,
+            "total": 400
+          },
+          "duplicates": {
+            "correct": 400,
+            "total": 400
+          }
+        },
+        "empty": {
+          "loss": 0.0,
+          "all": {
+            "correct": 16,
+            "total": 16
+          },
+          "absent": {
+            "correct": 16,
+            "total": 16
+          },
+          "unique": {
+            "correct": 0,
+            "total": 0
+          },
+          "duplicates": {
+            "correct": 0,
+            "total": 0
+          }
+        }
+      }
+    },
+    "transformer": {
+      "parameters": 15969,
+      "selected_epoch": 24,
+      "splits": {
+        "validation": {
+          "loss": 6.920215052862962e-05,
+          "all": {
+            "correct": 1200,
+            "total": 1200
+          },
+          "absent": {
+            "correct": 400,
+            "total": 400
+          },
+          "unique": {
+            "correct": 400,
+            "total": 400
+          },
+          "duplicates": {
+            "correct": 400,
+            "total": 400
+          }
+        },
+        "test": {
+          "loss": 0.0009423735875558729,
+          "all": {
+            "correct": 2399,
+            "total": 2400
+          },
+          "absent": {
+            "correct": 800,
+            "total": 800
+          },
+          "unique": {
+            "correct": 799,
+            "total": 800
+          },
+          "duplicates": {
+            "correct": 800,
+            "total": 800
+          }
+        },
+        "longer": {
+          "loss": 0.2797946190834045,
+          "all": {
+            "correct": 2292,
+            "total": 2400
+          },
+          "absent": {
+            "correct": 800,
+            "total": 800
+          },
+          "unique": {
+            "correct": 696,
+            "total": 800
+          },
+          "duplicates": {
+            "correct": 796,
+            "total": 800
+          }
+        },
+        "narrow_domain": {
+          "loss": 8.983308138946692e-05,
+          "all": {
+            "correct": 1200,
+            "total": 1200
+          },
+          "absent": {
+            "correct": 400,
+            "total": 400
+          },
+          "unique": {
+            "correct": 400,
+            "total": 400
+          },
+          "duplicates": {
+            "correct": 400,
+            "total": 400
+          }
+        },
+        "empty": {
+          "loss": 0.0,
+          "all": {
+            "correct": 16,
+            "total": 16
+          },
+          "absent": {
+            "correct": 16,
+            "total": 16
+          },
+          "unique": {
+            "correct": 0,
+            "total": 0
+          },
+          "duplicates": {
+            "correct": 0,
+            "total": 0
+          }
+        }
+      }
+    }
+  }
+}

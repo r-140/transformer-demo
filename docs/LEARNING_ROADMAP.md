@@ -14,8 +14,8 @@ require perfect accuracy. Checkboxes below describe completion criteria.
 
 1. Record the bounded V1 experiment: CNN versus patch Transformer on
    printed digits with held-out font families. See the [vision comparison](../vision_comparison/README.md).
-2. Finish A7 with one bounded array-search experiment (A7.1) and one
-   sorting-algorithm selector experiment (A7.4). Keep execution in verified code.
+2. A7.1 is complete for first occurrence. Finish A7 with the sorting-algorithm
+   selector (A7.4). Keep execution in verified code.
 3. Close the current project milestone and move to the separate Fortran
    field-emission project, starting with the planned metallic emitter model.
 
@@ -62,7 +62,7 @@ not fresh final holdouts.
 | A2 | Integration with verified solution steps | Planned, later extension | Preprocessing and bounded method search before numerical fallbacks |
 | A5 | Multiple solutions and equivalent answers | Planned, later educational branch | Polynomial root sets, then bounded ODE families |
 | A6 | Integration-method recommendations | Planned — after L1 and A2 | Rank valid methods and preparatory rewrites with explanations |
-| A7 | Array search and sorting algorithm selection | Planned closing experiment | Complete A7.1 and A7.4 |
+| A7 | Array search and sorting algorithm selection | A7.1 baseline complete | Run A7.4 sorting selection |
 | A3 | OCR and historical texts | Optional, separate branch | Character recognition before word segmentation and dating |
 | A4 | Physical field modeling | Optional, separate architecture | One waveguide/resonator family with classical reference solutions |
 | C1 | GCP deployment with Terraform | Planned, final stage | Package a selected local model, then add reproducible cloud infrastructure |
@@ -559,15 +559,13 @@ objectives, including specialized algorithms that exploit restricted data domain
 
 #### A7.1 Array search before algorithm control
 
-- [ ] Define output contracts: membership, first index, all indices, nearest value,
-  and a clear not-found representation. Index conventions must be explicit.
-- [ ] Include duplicates and empty/absent cases; specify tie-breaking for nearest
-  values and whether input is sorted.
-- [ ] Compare bounded FFN/Transformer result prediction with deterministic linear
-  and binary search where their preconditions apply.
-- [ ] Distinguish search preprocessing cost from per-query cost: sorting or building
-  an index can pay off for repeated queries but not necessarily a single lookup.
-- [ ] Evaluate unseen lengths/distributions separately from familiar-domain accuracy.
+**Complete for the first-occurrence baseline.** The
+[experiment](../a7_search/README.md) compares a pooled FFN and the project
+Transformer on first index in unsorted arrays. Exact linear search supplies
+labels. A separate lower-bound check covers the sorted index contract.
+The report separates familiar lengths, longer arrays, a narrower value
+distribution, duplicates, misses and empty arrays. All-indices and nearest
+value contracts remain optional.
 
 #### A7.2 Classical sorting refresher and deterministic benchmarks
 
