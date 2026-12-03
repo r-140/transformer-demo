@@ -14,8 +14,10 @@ require perfect accuracy. Checkboxes below describe completion criteria.
 
 1. Record the bounded V1 experiment: CNN versus patch Transformer on
    printed digits with held-out font families. See the [vision comparison](../vision_comparison/README.md).
-2. A7.1 is complete for first occurrence. Finish A7 with the sorting-algorithm
-   selector (A7.4). Keep execution in verified code.
+2. A7.1 first-occurrence search and the bounded
+   [A7.4 sorting-algorithm selector](../a7_sort_selector/README.md) are complete.
+   The [search access-path selector](#a76-choose-a-search-access-path-optional)
+   is an optional follow-up.
 3. Close the current project milestone and move to the separate Fortran
    field-emission project, starting with the planned metallic emitter model.
 
@@ -62,7 +64,7 @@ not fresh final holdouts.
 | A2 | Integration with verified solution steps | Planned, later extension | Preprocessing and bounded method search before numerical fallbacks |
 | A5 | Multiple solutions and equivalent answers | Planned, later educational branch | Polynomial root sets, then bounded ODE families |
 | A6 | Integration-method recommendations | Planned — after L1 and A2 | Rank valid methods and preparatory rewrites with explanations |
-| A7 | Array search and sorting algorithm selection | A7.1 baseline complete | Run A7.4 sorting selection |
+| A7 | Array search and sorting algorithm selection | A7.1 and bounded A7.4 complete | Optional A7.6 search access-path selection |
 | A3 | OCR and historical texts | Optional, separate branch | Character recognition before word segmentation and dating |
 | A4 | Physical field modeling | Optional, separate architecture | One waveguide/resonator family with classical reference solutions |
 | C1 | GCP deployment with Terraform | Planned, final stage | Package a selected local model, then add reproducible cloud infrastructure |
@@ -551,7 +553,7 @@ It can later integrate with A2's search controller and P1's modular assistant.
 
 ### A7. Array search, sorting algorithms and learned algorithm control
 
-Status: **Planned advanced branch; no selector or step executor implemented yet**.
+Status: **Bounded search and sorting-selection experiments complete**.
 Keep this separate from the current direct-result sorting comparison. It can reuse
 B1 findings, the modular_math interface pattern and later language explanations.
 The goal is both to revise classical algorithms and to study different learning
@@ -617,6 +619,16 @@ method; a narrow integer range may make a stable counting implementation useful.
 
 #### A7.4 Learn a selector, execute ordinary code
 
+**Complete for the bounded benchmark.** The local reproduction verified all
+276 evaluation cases per policy with zero requirement violations. On unseen
+sizes, the FFN selected an algorithm within 10% of the measured best in 94/96
+cases versus 73/96 for the heuristic. The heuristic had lower median
+end-to-end latency on all three splits.
+
+The [A7.4 runner](../a7_sort_selector/README.md) benchmarks four Python
+implementations, saves an FFN selector, and compares it with fixed and
+heuristic policies on familiar and held-out workloads.
+
 Use a modular pipeline:
 array/object metadata + requirements -> candidate filter -> learned classifier or
 ranker -> selected verified implementation -> independent result checks.
@@ -673,6 +685,32 @@ Exit: one bounded search task and one algorithm-selection or action-execution
 experiment with reproducible data, explicit guarantees, costs and failure traces.
 This branch is educational and optional; ordinary code remains the production
 baseline for known exact search/sorting operations.
+
+#### A7.6 Choose a search access path (optional)
+
+Use the A7.4 pattern to model a small database-style query optimizer. For each
+lookup or query batch, rank the feasible access paths using collection
+statistics, predicate type, estimated selectivity, available indexes, memory
+budget and expected query reuse. An exact implementation executes the selected
+path, and a full scan verifies results. For equality lookups, preserve the
+A7.1 contract: return the first original position or `-1` for a miss.
+
+| Access path | Candidate workload |
+|---|---|
+| Linear scan | Cold single lookup or no suitable index |
+| Binary search over sorted key/index pairs | Equality and range lookups with an ordered index |
+| Hash index from key to first original position | Repeated equality lookups |
+
+- Compare fixed scan, a hand-written cost heuristic and a learned ranker.
+- Benchmark cold and warm workloads separately. Include index build and
+  maintenance costs in workload totals when applicable, plus planning time,
+  lookup latency and index memory. Include hits, misses, duplicates, skew and
+  different query counts so the index build cost can be amortized explicitly.
+- Hold out workload families and sizes. Report exactness, end-to-end time
+  and regret against the best feasible measured path for each workload.
+- Run later on a more powerful home laptop or a GCP VM. If both are used,
+  report hardware and timings separately and evaluate the same saved selector
+  on the other machine to distinguish transfer from local retraining.
 
 ### A3. OCR and historical documents
 
