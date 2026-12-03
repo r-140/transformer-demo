@@ -1,7 +1,7 @@
 # Transformer components and data flow
 
 This guide explains the standard dense Transformer family and maps its parts to
-our educational `model.py`. Documentation is in English for the repository.
+our educational [Transformer implementation](../transformer_core.py). Documentation is in English for the repository.
 The concrete code mapping was checked against the dot-product steps lab.
 Other experiments may wrap or extend these components.
 

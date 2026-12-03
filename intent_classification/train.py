@@ -13,7 +13,7 @@ from torch import nn
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from text_generation.transformer import Block
+from transformer_core import Block
 
 LABELS = ("login", "payment", "cancellation")
 PAD, UNK = 0, 1

@@ -42,7 +42,7 @@ final grid and has separate weights for different spatial locations.
 The model flattens each patch in row order and scans patches left to right,
 top to bottom. Patch index `i` maps to the image origin
 `(4 * (i // 7), 4 * (i % 7))`. The same linear projection reads every patch.
-The two project [Transformer blocks](../text_generation/transformer.py) use
+The two project [Transformer blocks](../transformer_core.py) use
 pre-LayerNorm, residual connections and a position-wise FFN.
 
 Within a head, each 32-dimensional token contributes query, key and value

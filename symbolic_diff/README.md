@@ -78,6 +78,6 @@ flowchart TD
 | Step | What happens | Implementation |
 |---|---|---|
 | 1. Build derivative examples | Construct symbolic expressions and targets. | [`generate.py`](generate.py), [`expressions.py`](expressions.py) |
-| 2. Train token model | Train the model to predict answer tokens. | [`train.py`](train.py), [`model.py`](model.py) |
+| 2. Train token model | Train the model to predict answer tokens. | [`train.py`](train.py), [`transformer_core.py`](../transformer_core.py) |
 | 3. Generate derivative | Generate the derivative from an expression prompt. | [`inspect_diff.py`](inspect_diff.py) |
 | 4. Evaluate | Compare decoded predictions with references. | [`evaluate_diff.py`](evaluate_diff.py) |

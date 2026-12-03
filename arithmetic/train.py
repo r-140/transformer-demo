@@ -19,7 +19,7 @@ from expressions import VOCAB, TOKENS
 
 
 @torch.no_grad()
-def generate_answer(model, prompt_ids, max_new_tokens=96):
+def generate_answer(model, prompt_ids, max_new_tokens=96, *, eos_token=EOS):
     device = next(model.parameters()).device
     ids = torch.tensor([prompt_ids], dtype=torch.long, device=device)
     answer = []
@@ -27,7 +27,7 @@ def generate_answer(model, prompt_ids, max_new_tokens=96):
         logits, _ = model(ids)
         token = logits[:, -1].argmax(dim=-1, keepdim=True)
         answer.append(token.item())
-        if token.item() == EOS:
+        if token.item() == eos_token:
             break
         ids = torch.cat([ids, token], dim=1)
     return answer

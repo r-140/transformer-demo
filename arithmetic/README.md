@@ -21,7 +21,7 @@ cd arithmetic
 | generate.py | Generate disjoint train/validation/test groups |
 | data.py | Arithmetic token definitions / legacy synthetic data helpers |
 | loader.py | Load JSONL and pad variable-length batches |
-| model.py | Transformer, RNN and LSTM implementations |
+| [model.py](model.py) | Local imports for the shared [Transformer, RNN and LSTM](../transformer_core.py) |
 | train.py | Train by epochs, validation, early stopping and checkpoint selection |
 | sampling.py | Optional mixing of uniform and length-balanced sampling |
 | early_stopping.py | Significant-improvement/patience tracking |

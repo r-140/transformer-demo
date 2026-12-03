@@ -1,9 +1,15 @@
 # Symbolic Differentiation Lab
 
 Unzip symbolic_diff/ alongside your arithmetic scripts. This is an isolated
-experiment: it has its own model, data, runs and vocabulary, and does not overwrite
-the arithmetic project. Model architecture is the same decoder-only pre-LN
-Transformer, with 25 tokens and 192 learned absolute positions.
+experiment: it has its own data, runs and vocabulary. It uses the shared decoder-only
+pre-LN Transformer with 25 tokens and 192 learned absolute positions.
+See [shared model code and project layout](docs/PROJECT_LAYOUT.md#shared-model-code).
+
+## Roadmap and TODOs
+
+- [Project roadmap and stage checklists](docs/LEARNING_ROADMAP.md)
+- [Next actions](docs/LEARNING_ROADMAP.md#current-focus-and-next-actions)
+- [Optional follow-up experiments](docs/LEARNING_ROADMAP.md#later-branches--choose-do-not-complete-all-by-default)
 
 ## Quick start
 

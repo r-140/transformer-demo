@@ -288,9 +288,9 @@ correct. More blocks, heads or neurons add capacity and cost, not explicit dutie
 |---|---|
 | `networks.py`: Numeric | Linear and two-hidden-layer FFN definitions |
 | `representation.py`: numeric_example | Normalization, fixed/mixed numerical layout |
-| `model.py`: Transformer | Embeddings, block stack, final normalization/head |
-| `model.py`: Block | Attention, FFN, pre-LN and residual wiring |
-| `model.py`: Attention | QKV, head split, causal mask, softmax and value mixing |
+| [`Transformer`](../transformer_core.py) | Embeddings, block stack, final normalization/head |
+| [`Block`](../transformer_core.py) | Attention, FFN, pre-LN and residual wiring |
+| [`Attention`](../transformer_core.py) | QKV, head split, causal mask, softmax and value mixing |
 | `engine.py`: objective | MSE versus next-token CE |
 | `engine.py`: predict/generate | Batched numeric output versus token-generation loop |
 | `export_linear.py` | Learned weights compared with the exact permutation |
@@ -314,5 +314,5 @@ flowchart TD
 |---|---|---|
 | 1. Prepare transpose examples | Create shared matrix examples and expected transposes. | [`prepare_data.py`](prepare_data.py) |
 | 2. Encode branch inputs | Represent the matrix for each architecture. | [`representation.py`](representation.py) |
-| 3. Run FFN or Transformer | Apply the dense model or the token Transformer. | [`networks.py`](networks.py), [`model.py`](model.py) |
+| 3. Run FFN or Transformer | Apply the dense model or the token Transformer. | [`networks.py`](networks.py), [`transformer_core.py`](../transformer_core.py) |
 | 4. Compare outputs | Compare predictions with the expected transpose. | [`compare.py`](compare.py) |

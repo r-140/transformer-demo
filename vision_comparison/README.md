@@ -20,7 +20,7 @@ through the architecture. The experiment measures predictions and does not
 assign semantic roles to learned filters or heads.
 
 See [run.py](run.py) for patch extraction and the CNN, and
-[transformer.py](../text_generation/transformer.py) for Q/K/V, softmax, and
+[transformer_core.py](../transformer_core.py) for Q/K/V, softmax, and
 weighted value aggregation in the reused project block. For one image each
 head forms a 49 × 49 attention matrix. Its rows are query patch positions and
 its columns are key patch positions.

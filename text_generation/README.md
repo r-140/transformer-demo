@@ -10,6 +10,9 @@ training window sampling, target shift, cross entropy and split hashes.
 
 ## First experiment
 
+The Transformer uses the shared [pre-LayerNorm implementation](../transformer_core.py).
+This lab owns the corpus, tokenizers, model configuration and generation loop.
+
 Extract this directory into the repository root, next to `arithmetic`,
 `symbolic_diff`, and `modular_math`. From your existing virtual environment:
 

@@ -192,8 +192,8 @@ The new lab owns a 25-token vocabulary with DIFFERENT IDs from symbolic_diff.
 Its structure fields include COEFF, DEGREE, POWER, ZERO. Never copy old model.pt
 into these runs: weights are trained from scratch and checkpoints validate roles
 and the vocabulary. Existing arithmetic/symbolic_diff runs are untouched.
-The Transformer implementation is copied locally for a self-contained lab; no
-cross-folder sys.path manipulation or accidental imports are required.
+Both modules instantiate the [shared token Transformer](../transformer_core.py).
+Their vocabularies, weights and message contracts are owned by this lab.
 
 The final assembler normalizes zero to (0,0). For constants, 'power=0' is an output
 convention, not a statement that the zero polynomial has a uniquely defined degree.

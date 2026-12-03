@@ -10,7 +10,7 @@ source .venv/bin/activate
 python a7_search/run.py --out runs/a7-search/metrics.json
 ```
 
-The lab uses PyTorch and the existing [Transformer block](../text_generation/transformer.py).
+The lab uses PyTorch and the existing [Transformer block](../transformer_core.py).
 Use a fresh output filename for a repeat. The run writes `metrics.json` and
 `metrics.best.pt` side by side. For each architecture it saves the weights
 from the epoch with the lowest validation cross-entropy. The checkpoint

@@ -1272,7 +1272,7 @@ for the generated product. References are introduced after inference in score().
 | Location | Responsibility |
 |---|---|
 | modular_math/contracts.py | Vocabulary, serialization, message grammar and parsers |
-| modular_math/model.py | Same embeddings/attention/FFN/norm architecture within each module |
+| [transformer_core.py](../transformer_core.py) | Shared embeddings, attention, FFN and normalization used by each module |
 | modular_math/train_module.py | Train one selected role using its own dataset and optimizer |
 | modular_math/pipeline.py: forward | Pass only predicted message values; zero branch; assemble output |
 | modular_math/pipeline.py: score | Add references and diagnose errors after inference |

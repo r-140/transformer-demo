@@ -15,7 +15,7 @@ cross-entropy. The report includes precision, recall and F1 per class, a
 confusion matrix, misclassified tickets and three unscored probes.
 
 The vocabulary comes from train. The classifier reuses the project’s
-[pre-LN Transformer block](../text_generation/transformer.py). Read
+[pre-LN Transformer block](../transformer_core.py). Read
 `Attention.forward` to follow Q/K/V projections, scaled dot products,
 softmax, and the weighted sum of values. `Block.forward` adds the residual
 connections and the feed-forward layer. The classifier uses four heads,

@@ -231,5 +231,5 @@ flowchart TD
 |---|---|---|
 | 1. Encode expression | Embed tokens and run the first blocks. | [`model.py`](model.py) |
 | 2. Predict auxiliary fields | Read auxiliary predictions from intermediate states. | [`model.py`](model.py) |
-| 3. Pass continuous states | Later blocks receive the continuous residual stream. | [`model.py`](model.py), [`blocks.py`](blocks.py) |
+| 3. Pass continuous states | Later blocks receive the continuous residual stream. | [`model.py`](model.py), [`transformer_core.py`](../transformer_core.py) |
 | 4. Train final output | Optimize the final loss and the configured auxiliary objective. | [`train.py`](train.py) |

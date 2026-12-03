@@ -1,6 +1,6 @@
 # Transformer Architecture: From Tokens to Answers
 
-A practical guide to the educational `model.py` used in this project.
+A practical guide to the educational [Transformer implementation](../transformer_core.py) used in this project.
 The explanations use the instruction vocabulary (19 tokens), D=64, four attention
 heads, two Transformer blocks, and a feed-forward width of 256.
 The original model file used a default vocabulary of 13; instruction training
@@ -501,6 +501,6 @@ flowchart TD
 | Step | What happens | Implementation |
 |---|---|---|
 | 1. Tokenize instruction | Instruction records encode operands and separate the answer. | [`data.py`](../arithmetic/data.py) |
-| 2. Embed and mix positions | The Transformer embeds positions, runs masked attention and applies the FFN in each block. | [`model.py`](../arithmetic/model.py) |
-| 3. Predict next token | The output head scores the vocabulary at each position. | [`model.py`](../arithmetic/model.py) |
+| 2. Embed and mix positions | The Transformer embeds positions, runs masked attention and applies the FFN in each block. | [`transformer_core.py`](../transformer_core.py) |
+| 3. Predict next token | The output head scores the vocabulary at each position. | [`transformer_core.py`](../transformer_core.py) |
 | 4. Decode the answer | Inspection appends each selected token and decodes the resulting answer. | [`inspect_model.py`](../arithmetic/inspect_model.py) |

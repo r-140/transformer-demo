@@ -184,5 +184,5 @@ flowchart TD
 |---|---|---|
 | 1. Prepare matrix examples | Generate the source matrices and targets. | [`prepare_data.py`](prepare_data.py) |
 | 2. Encode inputs | Build inputs and labels for the chosen model. | [`data.py`](data.py) |
-| 3. Predict sorted values | The models must learn value-dependent routing after transpose. | [`networks.py`](networks.py), [`model.py`](model.py) |
+| 3. Predict sorted values | The models must learn value-dependent routing after transpose. | [`networks.py`](networks.py), [`transformer_core.py`](../transformer_core.py) |
 | 4. Evaluate | Compare the reconstructed result with the target. | [`evaluate.py`](evaluate.py) |

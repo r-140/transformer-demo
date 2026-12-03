@@ -16,7 +16,7 @@ from torch.utils.data import DataLoader, TensorDataset
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from text_generation.transformer import Block
+from transformer_core import Block
 
 SIZE, PATCH, WIDTH = 28, 4, 32
 FONTS = {

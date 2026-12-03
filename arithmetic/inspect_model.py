@@ -6,32 +6,37 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from model import Transformer, Recurrent
-from data import BOS, SEP, EOS, labels
-from train import generate
 from train import generate_answer
+
+
+# Arithmetic checkpoints encode digits directly as IDs 0–9.
+# The symbolic-expression vocabulary assigns different IDs to BOS/SEP/EOS.
+BOS, SEP, EOS = 10, 11, 12
+OPERATIONS = {
+    'REVERSE': 13,
+    'SORT': 14,
+    'MUL': 15,
+    'ADD': 16,
+    'SUB': 17,
+    'DIV': 18,
+}
+TOKEN_NAMES = {BOS: 'BOS', SEP: 'SEP', EOS: 'EOS'}
+TOKEN_NAMES.update({token: name for name, token in OPERATIONS.items()})
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('run')
+    p.add_argument('--checkpoint', default='model.pt')
     p.add_argument('--digits', default='3,1,4,1,5,9')
     p.add_argument(
         '--operation',
-        choices=['REVERSE', 'SORT', 'MUL', 'ADD', 'SUB', 'DIV'],
+        choices=OPERATIONS,
         default='REVERSE',
     )
     p.add_argument('--left', type=int)
     p.add_argument('--right', type=int)
     a = p.parse_args()
-
-    operation_ids = {
-        'REVERSE': 13,
-        'SORT': 14,
-        'MUL': 15,
-        'ADD': 16,
-        'SUB': 17,
-        'DIV': 18,
-    }
 
     # Build the prompt and reference answer.
     if a.operation in ('REVERSE', 'SORT'):
@@ -45,7 +50,7 @@ def main():
         ):
             p.error('Provide 1–30 digits, each between 0 and 9')
 
-        prompt = [BOS, operation_ids[a.operation]] + source + [SEP]
+        prompt = [BOS, OPERATIONS[a.operation]] + source + [SEP]
         target = (
             source[::-1]
             if a.operation == 'REVERSE'
@@ -70,7 +75,7 @@ def main():
                 p.error('DIV requires division without a remainder')
 
         prompt = (
-            [BOS, operation_ids[a.operation]]
+            [BOS, OPERATIONS[a.operation]]
             + [int(c) for c in str(left)]
             + [SEP]
             + [int(c) for c in str(right)]
@@ -92,7 +97,7 @@ def main():
     # Load the trained model.
     path = Path(a.run)
     saved = torch.load(
-        path / 'model.pt',
+        path / a.checkpoint,
         map_location='cpu',
         weights_only=True,
     )
@@ -109,6 +114,7 @@ def main():
 
     # Attention plots use the reference answer under teacher forcing.
     ids = prompt + target
+    axis_labels = [TOKEN_NAMES.get(token, str(token)) for token in ids]
 
     max_len = config.get('max_len', 64)
     if args['model'] == 'transformer' and len(ids) > max_len:
@@ -130,6 +136,7 @@ def main():
             m,
             prompt,
             max_new_tokens=max_new_tokens,
+            eos_token=EOS,
         )
 
         print(
@@ -159,9 +166,9 @@ def main():
                 cmap='viridis',
             )
             ax.set_xticks(
-                range(len(ids)), labels(ids), rotation=90
+                range(len(ids)), axis_labels, rotation=90
             )
-            ax.set_yticks(range(len(ids)), labels(ids))
+            ax.set_yticks(range(len(ids)), axis_labels)
             ax.set(
                 xlabel='Key position',
                 ylabel='Query position',

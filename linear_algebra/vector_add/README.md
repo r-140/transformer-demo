@@ -138,5 +138,5 @@ flowchart TD
 |---|---|---|
 | 1. Prepare examples | Generate operands and reference outputs. | [`prepare_data.py`](prepare_data.py) |
 | 2. Encode tensors | Prepare model inputs and supervised targets. | [`data.py`](data.py) |
-| 3. Learn task outputs | Predict elementwise sums. | [`model.py`](model.py), [`train.py`](train.py) |
+| 3. Learn task outputs | Predict elementwise sums. | [`transformer_core.py`](../../transformer_core.py), [`train.py`](train.py) |
 | 4. Inspect predictions | Inspect decoded predictions and compare with references. | [`inspect_model.py`](inspect_model.py) |

@@ -1,16 +1,43 @@
 # Project layout and arithmetic migration
 
+## Shared model code
+
+[transformer_core.py](../transformer_core.py) is the implementation of the
+educational pre-LayerNorm Transformer. `Attention` contains the explicit
+Q/K/V projections, masks, softmax and head merge. `Block` adds the residual
+connections and FFN. `Transformer` provides the token embeddings, position
+embeddings, block stack and vocabulary head. The shared module also contains
+the original RNN/LSTM baseline used alongside the token Transformer.
+
+Existing local imports through `model.py`, `blocks.py`, and
+`text_generation/transformer.py` still resolve to the shared classes. Run
+older commands from their documented lab directories inside the repository.
+No checkpoint conversion is required because the parameter names and shapes
+stay the same for each configuration.
+
+Task-specific code still lives with the experiment. Text generation and the
+arithmetic labs configure the token Transformer. Intent classification,
+image patches, and array search reuse the block with their own embeddings and
+heads. Intermediate and bottleneck math compose blocks around their own
+auxiliary heads and interfaces.
+
+## Historical arithmetic migration
+
 The repository now has one working directory per educational task:
 
 | Directory | Status | Scope |
 |---|---|---|
 | arithmetic/ | Existing arithmetic lab, moved from root | Sequence operations and integer arithmetic |
 | symbolic_diff/ | Existing lab, unchanged | Symbolic derivatives and coefficient experiments |
-| text_generation/ | Planned; not created by this update | Future text generation experiments |
+| text_generation/ | Implemented | Text generation and tokenizer experiments |
 | docs/ | Shared | Architecture, math and learning roadmap |
 | .venv/ | Shared local environment | Activate from repository root |
 
 ## Apply this update
+
+These migration steps are for an older checkout with arithmetic files at the
+repository root. If you already run commands from `arithmetic/`, skip the
+migration and keep using that directory.
 
 Extract this archive **into the root of the existing transformer-demo project**.
 It adds documentation and a migration script, not replacement arithmetic code.
